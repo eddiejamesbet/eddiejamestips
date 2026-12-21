@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Record &#8212; Eddie James Tips</title>
+  <title>BSP Record &#8212; Eddie James Tips</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -26,22 +26,25 @@
     main { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 4rem; }
     .section-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: #FF6600; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
     .section-label::after { content: ''; flex: 1; height: 1px; background: #333; }
-    .record-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #333; margin-bottom: 3rem; }
-    .record-card { background: #0a0a0a; padding: 2rem 1.5rem; text-align: center; text-decoration: none; display: block; transition: background 0.2s; }
-    .record-card:hover { background: #111; }
-    .record-card-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; color: #aaa; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
-    .record-card-pl { font-size: 2.4rem; font-weight: 900; color: #FFD700; line-height: 1; margin-bottom: 0.4rem; }
-    .record-card-roi { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: #FF6600; letter-spacing: 0.08em; margin-bottom: 0.8rem; }
-    .record-card-bets { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: #555; letter-spacing: 0.08em; }
-    .record-card-link { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; color: #aaa; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 1.2rem; border-top: 1px solid #222; padding-top: 0.8rem; }
     .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #333; margin-bottom: 3rem; }
     .stat { background: #0a0a0a; padding: 1.2rem 1.5rem; text-align: center; }
     .stat-number { font-size: 1.9rem; font-weight: 900; color: #FFD700; line-height: 1; }
     .stat-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; color: #aaa; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.3rem; }
+    .month-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 3rem; }
+    .month-card { background: #0a0a0a; border: 1px solid #333; padding: 2rem 1.5rem; text-decoration: none; display: block; transition: background 0.2s; }
+    .month-card:hover { background: #111; }
+    .month-card-name { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; color: #aaa; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
+    .month-card-pl { font-size: 2.2rem; font-weight: 900; color: #FFD700; line-height: 1; margin-bottom: 0.4rem; }
+    .month-card-pl.neg { color: #888; }
+    .month-card-roi { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: #FF6600; letter-spacing: 0.08em; margin-bottom: 0.8rem; }
+    .month-card-bets { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: #555; letter-spacing: 0.08em; }
+    .month-card-link { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; color: #aaa; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 1.2rem; border-top: 1px solid #222; padding-top: 0.8rem; }
+    .month-card.current .month-card-name { color: #FF6600; }
     footer { border-top: 1px solid #333; padding: 1.8rem 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 4rem; }
     .compliance { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; color: #888; letter-spacing: 0.05em; line-height: 1.6; }
     .compliance a { color: #aaa; text-decoration: none; border-bottom: 1px solid #555; }
-    @media (max-width: 600px) { .record-grid { grid-template-columns: 1fr; } }
+    .compliance a:hover { color: #FF6600; }
+    @media (max-width: 600px) { .summary { grid-template-columns: repeat(2, 1fr); } .month-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -54,51 +57,101 @@
         <div class="tagline">The Esoteric Tipster.</div>
       </div>
     </div>
-    <div class="header-record">Since inception &nbsp;&#183;&nbsp; 419 bets &nbsp;&#183;&nbsp; +220.13pts &nbsp;&#183;&nbsp; advised price</div>
+    <div class="header-record">Since inception &nbsp;&#183;&nbsp; 428 bets &nbsp;&#183;&nbsp; +217.73pts &nbsp;&#183;&nbsp; advised price</div>
   </header>
   <nav>
     <a href="index.html">Home</a>
-    <a href="record.html" class="active">Record</a>
+    <a href="record.html">Record</a>
     <a href="advised.html">Advised Price</a>
     <a href="isp.html">ISP</a>
-    <a href="bsp.html">BSP</a>
+    <a href="bsp.html" class="active">BSP</a>
   </nav>
   <main>
     <section style="margin-bottom:3rem">
-      <div class="section-label">Full Record &#45;&#45; Since Inception</div>
-      <div class="record-grid">
-        <a href="advised.html" class="record-card">
-          <div class="record-card-label">Advised Price</div>
-          <div class="record-card-pl">+220.13pts</div>
-          <div class="record-card-roi">ROI 26.4%</div>
-          <div class="record-card-bets">419 bets &nbsp;&#183;&nbsp; 25W / 56P</div>
-          <div class="record-card-link">View full record &rarr;</div>
-        </a>
-        <a href="isp.html" class="record-card">
-          <div class="record-card-label">ISP</div>
-          <div class="record-card-pl">+178.53pts</div>
-          <div class="record-card-roi">ROI 21.4%</div>
-          <div class="record-card-bets">419 bets &nbsp;&#183;&nbsp; 25W / 56P</div>
-          <div class="record-card-link">View full record &rarr;</div>
-        </a>
-        <a href="bsp.html" class="record-card">
-          <div class="record-card-label">BSP</div>
-          <div class="record-card-pl">+729.36pts</div>
-          <div class="record-card-roi">ROI 87.5%</div>
-          <div class="record-card-bets">755 bets &nbsp;&#183;&nbsp; Win + Place markets</div>
-          <div class="record-card-link">View full record &rarr;</div>
-        </a>
+      <div class="section-label">BSP Record &#45;&#45; Since Inception</div>
+      <div class="summary">
+        <div class="stat"><div class="stat-number">+725.29pts</div><div class="stat-label">Total P&amp;L</div></div>
+        <div class="stat"><div class="stat-number">771</div><div class="stat-label">Bets</div></div>
+        <div class="stat"><div class="stat-number">96</div><div class="stat-label">Winning Bets</div></div>
+        <div class="stat"><div class="stat-number">85.3%</div><div class="stat-label">ROI</div></div>
       </div>
     </section>
     <section style="margin-bottom:3rem">
-      <div class="section-label">Cheltenham Festival 2026</div>
-      <div class="summary">
-        <div class="stat"><div class="stat-number">+87.7pts</div><div class="stat-label">P&amp;L Advised</div></div>
-        <div class="stat"><div class="stat-number">73.3%</div><div class="stat-label">ROI</div></div>
-        <div class="stat"><div class="stat-number">5W / 4P</div><div class="stat-label">From 20 Bets</div></div>
-        <div class="stat"><div class="stat-number">23.7/1</div><div class="stat-label">Avg Win Price</div></div>
+      <div class="section-label">Records By Month</div>
+      <div class="month-grid">
+        <a href="bsp-march-2026.html" class="month-card">
+          <div class="month-card-name">March 2026</div>
+          <div class="month-card-pl">+90.63pts</div>
+          <div class="month-card-roi">ROI 94.4%</div>
+          <div class="month-card-bets">95 bets &nbsp;&#183;&nbsp; 21 won</div>
+          <div class="month-card-link">View full record &rarr;</div>
+        </a>
+        <a href="bsp-april-2026.html" class="month-card">
+          <div class="month-card-name">April 2026</div>
+          <div class="month-card-pl">+596.33pts</div>
+          <div class="month-card-roi">ROI 527.7%</div>
+          <div class="month-card-bets">98 bets &nbsp;&#183;&nbsp; 9 won</div>
+          <div class="month-card-link">View full record &rarr;</div>
+        </a>
+        <a href="bsp-may-2026.html" class="month-card">
+          <div class="month-card-name">May 2026</div>
+          <div class="month-card-pl neg">&#45;74.92pts</div>
+          <div class="month-card-roi">ROI &#45;70.0%</div>
+          <div class="month-card-bets">83 bets &nbsp;&#183;&nbsp; 5 won</div>
+          <div class="month-card-link">View full record &rarr;</div>
+        </a>
+        <a href="bsp-june-2026.html" class="month-card">
+          <div class="month-card-name">June 2026</div>
+          <div class="month-card-pl neg">&#45;8.44pts</div>
+          <div class="month-card-roi">ROI &#45;9.4%</div>
+          <div class="month-card-bets">82 bets &nbsp;&#183;&nbsp; 9 won</div>
+          <div class="month-card-link">View full record &rarr;</div>
+        </a>
+        <a href="bsp-july-2026.html" class="month-card">
+          <div class="month-card-name">July 2026</div>
+          <div class="month-card-pl">+148.11pts</div>
+          <div class="month-card-roi">ROI 139.7%</div>
+          <div class="month-card-bets">95 bets &nbsp;&#183;&nbsp; 18 won</div>
+          <div class="month-card-link">View full record &rarr;</div>
+        </a>
+        <a href="bsp-august-2026.html" class="month-card">
+          <div class="month-card-name">August 2026</div>
+          <div class="month-card-pl neg">&#45;57.96pts</div>
+          <div class="month-card-roi">ROI &#45;81.6%</div>
+          <div class="month-card-bets">61 bets &nbsp;&#183;&nbsp; 2 won</div>
+          <div class="month-card-link">View full record &rarr;</div>
+        </a>
+        <a href="bsp-september-2026.html" class="month-card">
+          <div class="month-card-name">September 2026</div>
+          <div class="month-card-pl">+59.50pts</div>
+          <div class="month-card-roi">ROI +121.4%</div>
+          <div class="month-card-bets">45 bets &nbsp;&#183;&nbsp; 7 won</div>
+          <div class="month-card-link">View full record &rarr;</div>
+        </a>
+        <a href="bsp-october-2026.html" class="month-card">
+          <div class="month-card-name">October 2026</div>
+          <div class="month-card-pl">+63.21pts</div>
+          <div class="month-card-roi">ROI +66.5%</div>
+          <div class="month-card-bets">89 bets &nbsp;&#183;&nbsp; 19 won</div>
+          <div class="month-card-link">View full record &rarr;</div>
+        </a>
+        <a href="bsp-november-2026.html" class="month-card">
+          <div class="month-card-name">November 2026</div>
+          <div class="month-card-pl neg">&#45;53.30pts</div>
+          <div class="month-card-roi">ROI &#45;77.2%</div>
+          <div class="month-card-bets">69 bets &nbsp;&#183;&nbsp; 3 won</div>
+          <div class="month-card-link">View full record &rarr;</div>
+        </a>
+        <a href="bsp-december-2026.html" class="month-card current">
+          <div class="month-card-name">December 2026 &#45;&#45; Current</div>
+          <div class="month-card-pl neg">&#45;37.87pts</div>
+          <div class="month-card-roi">ROI &#45;70.1%</div>
+          <div class="month-card-bets">54 bets &nbsp;&#183;&nbsp; 3 won</div>
+          <div class="month-card-link">View full record &rarr;</div>
+        </a>
       </div>
     </section>
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:#555;margin-top:1rem;">BSP = Betfair Starting Price. Win and place markets staked separately, 1pt each. Advised price record on separate page. ISP record on separate page.</p>
   </main>
   <footer>
     <div class="compliance">
